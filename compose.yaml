@@ -1,0 +1,15 @@
+services:
+  game-folder-indexer:
+    image: ghcr.io/tanzatechxyz/game-folder-indexer:latest
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SCAN_TIME: "03:00"
+      TZ: "Australia/Melbourne"
+    volumes:
+      - /path/to/games:/games:ro
+      - game-folder-indexer-data:/data
+
+volumes:
+  game-folder-indexer-data:
